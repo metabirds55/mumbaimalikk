@@ -37,7 +37,6 @@ h1,h2,.display{font-family:'Anton','Hind',sans-serif;font-weight:400;letter-spac
 .btn:active{transform:translateY(4px);box-shadow:0 2px 0 #b88c00}
 .btn svg{width:22px;height:22px}
 .note{margin-top:14px;font-size:14px;color:var(--muted)}
-#auto{color:var(--flood);font-weight:600}
 
 /* scoreboard */
 .board{margin:38px auto 0;max-width:520px;background:var(--chalk);color:var(--ink);border-radius:10px;overflow:hidden;text-align:left;box-shadow:0 14px 40px rgba(0,0,0,.4)}
@@ -112,7 +111,6 @@ src="https://www.facebook.com/tr?id=4476711729309978&ev=PageView&noscript=1"
       Telegram Channel Join Karein
     </a>
     <p class="note">Join karna bilkul free hai</p>
-    <p class="note" id="auto" aria-live="polite"></p>
 
     <div class="board" role="img" aria-label="Sample match prediction board">
       <div class="board-head"><span>AAJ KA MATCH BOARD</span><span>SAMPLE</span></div>
@@ -183,29 +181,9 @@ document.querySelectorAll('[data-tg]').forEach(e => e.href = TELEGRAM_LINK);
 document.title = CHANNEL_NAME + " – Daily Match Analysis on Telegram";
 document.getElementById('yr').textContent = new Date().getFullYear();
 
-// ===== Auto open timer =====
-const AUTO_OPEN_SECONDS = 6;   // 5 se 7 ke beech koi bhi number rakh sakte hain
-let left = AUTO_OPEN_SECONDS, timer = null;
-const autoEl = document.getElementById('auto');
-let alreadyDone = false;
-try { alreadyDone = sessionStorage.getItem('tgAuto') === '1'; } catch(e){}
-function stopTimer(){ if(timer){ clearInterval(timer); timer=null; } autoEl.textContent=''; }
-if(!alreadyDone){
-  autoEl.textContent = left + " second mein Telegram apne aap khul jayega";
-  timer = setInterval(() => {
-    left--;
-    if(left <= 0){
-      stopTimer();
-      try { sessionStorage.setItem('tgAuto','1'); } catch(e){}
-      window.location.href = TELEGRAM_LINK;
-    } else {
-      autoEl.textContent = left + " second mein Telegram apne aap khul jayega";
-    }
-  }, 1000);
-}
-// Join button dabane par timer band (user waise bhi Telegram par ja raha hai)
-document.querySelectorAll('[data-tg]').forEach(e => e.addEventListener('click', stopTimer));
-
+// Join button dabane par Meta Pixel ko Lead event
+function trackLead(){ try { if(window.fbq) fbq('track','Lead'); } catch(e){} }
+document.querySelectorAll('[data-tg]').forEach(e => e.addEventListener('click', trackLead));
 </script>
 </body>
 </html>
